@@ -1,0 +1,60 @@
+# 4-NMAP SCAN
+================================
+
+Date: 2026-03-07
+Tool: nmap command
+
+## Command Used
+nmap localhost
+
+## Output
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-03-05 22:27 CET
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.0000060s latency).
+Other addresses for localhost (not scanned): ::1
+Not shown: 997 closed tcp ports (reset)
+PORT    STATE SERVICE
+22/tcp  open  ssh
+80/tcp  open  http
+631/tcp open  ipp
+
+Nmap done: 1 IP address (1 host up) scanned in 0.09 seconds
+
+
+Date: 2026-03-07
+Tool: nmap command
+
+## Command Used
+nmap -sV localhost
+
+## Output
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.0000050s latency).
+Other addresses for localhost (not scanned): ::1
+Not shown: 997 closed tcp ports (reset)
+PORT    STATE SERVICE VERSION
+22/tcp  open  ssh     OpenSSH 10.0p2 Debian 7 (protocol 2.0)
+80/tcp  open  http    nginx
+631/tcp open  ipp     CUPS 2.4
+
+
+## Analysis
+ssh    →Secure Shell - used for remote connection  
+http   →Hypertex Transfer Protocol 
+ipp    →Internet Printing Protocol - used for network printing 
+
+Nmap is fully used in cybersecurity, forensic analysis, and ethical hacking. This tool 
+checks the ports to see which ones are open. An open port could be a possible vulnerability. 
+The main difference between both commands is -sV, which reveals the version on each port.
+
+A port 22/SSH open can be used to gain remote control of our computer and worse if an attacker knows
+the version port because an outdated version tells the attacker which specific tools or exploits
+can be used. If the remote access is not needed disable port 22, or restrict it by IP.
+
+A port 80/http open can be used to see information such as password because http sends
+everything in plain text. With the version, an attacker can not only intercept all traffic
+using wireshark or tcpdump, but also attempt to exploit known vulnerabilities. Instead of
+HTTP, HTTPS should be used.
+
+A port 631/ipp open increases the attack surface, but can be protected using a firewall. If
+network printing is not needed, disable it.

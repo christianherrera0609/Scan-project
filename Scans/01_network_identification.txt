@@ -1,0 +1,37 @@
+# 1-NETWORK IDENTIFICATION
+================================
+
+Date: 2026-03-07
+tool: ip command
+
+## Command Used
+ip a
+
+## Output
+```note: I find two general options one is lo and the other one can be eth/enp. the
+second one would be my IP. In my case is enp0s3. its name is active interface. ```
+ Active Interface → enp0s3
+ Gateway          → 192.168.x.1
+ My IP            → 192.168.x.x/24  
+
+
+
+Date: 2026-03-07
+tool: hostname command
+
+## Command Used
+hostname -I 
+
+##Output
+192.168.x.x
+
+
+## Analysis
+The ip command is useful if I need not only the IP but also other informatios as 
+gateway, active interface, etc. this is important if I ned another information for my
+analysis. Meanwhile, hostname -I give me directly my IP. 
+Is important to know that the IP is assigned by the router who has 192.168.x and takes
+.1 as the last octet 192.168.x.1 this last number would change for all the devices 
+conected to my network. this means 192.168.x.14 can be the camera and 192.168.x.56 can
+be the computer. The /24 is the subnet mask which helps with this asignation and also is
+used for red scanning.

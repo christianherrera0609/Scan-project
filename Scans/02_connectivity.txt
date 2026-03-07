@@ -1,0 +1,39 @@
+# 2-CONNECTIVITY
+================================
+Date: 2026-03-07
+Tool: ping command
+
+## Command Used
+ping 8.8.8.8
+
+## Output
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=115 time=15.3 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=115 time=16.5 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=115 time=15.6 ms
+
+64 bytes   → Size of the response packet 
+8.8.8.8    → IP that responded
+icmp_seq=# → Sequence number
+ttl=115    → Time to live
+time=15.3ms→ Latency
+
+## Command Used
+ping google.com
+
+## Output
+PING google.com (142.250.178.174) 56(84) bytes of data.
+64 bytes from mad41s08-in-f14.1e100.net (142.250.178.174): icmp_seq=1 ttl=115 time=15.6 ms
+64 bytes from mad41s08-in-f14.1e100.net (142.250.178.174): icmp_seq=2 ttl=115 time=15.2 ms
+64 bytes from mad41s08-in-f14.1e100.net (142.250.178.174): icmp_seq=3 ttl=115 time=15.3 ms
+64 bytes from mad41s08-in-f14.1e100.net (142.250.178.174): icmp_seq=4 ttl=115 time=15.3 ms
+
+
+## Analysis
+Ping uses icmp (Internet Control Message Protocol) for connectivity tests. Sending sequential messages and waiting 
+for response. This is useful to check if an IP or network is alive. 
+In the first case, 8.8.8.8 is Google's DNS service and works by sending icmp directly to the IP.
+In the second case, google.com, the ping finds the corresponding IP (142.250.178.174) and sends the message "are you alive?". 
+
+Both are useful to verify connectivity, but the difference is whether you know the IP or the domain name. Google uses 
+multiple IP addresses because a single server cannot handle the global network traffic. 

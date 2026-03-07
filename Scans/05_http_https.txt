@@ -1,0 +1,32 @@
+# 5 - HTTP/HTTPS
+================================
+
+Date: 2026-03-07
+Tool: tcpdum command
+
+## Command Used
+tcpdump -i enp0s3 port 80
+
+## Output
+- Packets captured: 102
+- Interesting packets: important lines 
+1. Out IP linuxlebian.55946 > 191.144.160.34.bc.googleusercontent.com.https: Flags [S], seq 1474161744, win 64240, length 0
+2. Out IP linuxlebian.50478 > 82.221.107.34.bc.googleusercontent.com.http: Flags [P.], seq 1:315, ack 1, win 502,length 314: HTTP: GET /canonical.html HTTP/1.1
+3. In  IP 82.221.107.34.bc.googleusercontent.com.http > linuxlebian.50478: Flags [P.], seq 1:299, ack 315, win 1050, length 298: HTTP: HTTP/1.1 200 OK
+
+
+## Analysis
+When tcpdump is used to watch traffic, it listens to everything depending on the port, showing normal access 
+and network flow, whether the data is incoming or outgoing, and sensitive information if the traffic is not 
+protected. 
+
+Let's break down the different parts of captured line.
+- The headers contain host identity and direction of action.
+- The length at the end represents the bytes transferred.
+- The method GET defines the specific action made by the client.
+- The flags reflect the handshake between client and server. 
+- The status code shows the server response, 200 ok means success.
+
+All of this helps with the accurate network analysis and future vulnerability prevention. With HTTP, the plain
+text allows sensitive information to be seen directly, meanwhile with HTTPS it is possible to see the traffic 
+but not the sensitive information.
