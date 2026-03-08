@@ -1,0 +1,15 @@
+# 6 - WIRESHARK 
+================================
+
+## Wireshark Analysis
+- Packets captured: 3994
+- Filter used: HTTP
+
+Using Wireshark could be difficult at the beginning, especially if you try to understand all the traffic. Usually 
+if you are listening the network traffic, just by opening the browser all the information flows without any 
+interaction. Those movements are downloads and requests in the background. 
+The HTTP filter shows traffic in plain text, making it possible to see sensitive information or vulnerable to 
+attacks. With HTTPS you can only see the handshake, identified by the OCSP protocol.
+
+With Wireshark it is possible to see the request with GET and also see the response with the status code (200 ok)
+and this is exactly how the browser asks for the page and the 200 OK is the response.
